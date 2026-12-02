@@ -21,6 +21,40 @@ function TodoList() {
 
     // const arr = [<h2>1</h2>, 2, 3, 'hello']
 
+    const [newTodo, setNewTodo] = useState({
+        title: '',
+        time: new Date('2026-02-01 10:50')
+    });
+
+    const changeInput = (ev) => {
+        const inp = ev.target;
+
+        // 1. העתקה
+        const copy = { ...newTodo };
+
+        // 2. עדכון העותק
+        // copy.title = ev.target.value;
+        // copy['title'] = ev.target.value;
+        copy[inp.name] = inp.value;
+
+        // 3. עדכון סטייט עם סט
+        setNewTodo(copy);
+    };
+
+    const addNewTodo = () => {
+        newTodo.id = crypto.randomUUID();
+        newTodo.time = new Date(newTodo.time);
+        newTodo.completed = false;
+
+        setTodos([...todos, newTodo]);
+
+        // איפוס האינפוטים
+        setNewTodo({
+            title: '',
+            time: new Date('2026-02-01 10:50')
+        });
+    }
+
     const addTodo = () => {
         const newTodo = {
             // id: Date.now(),
@@ -38,7 +72,7 @@ function TodoList() {
         // const copy = todos.slice(); // עותק למערך בכתובת חדשה
         // copy.push(newTodo); // דוחפים למערך החדש
         // setTodos(copy); // נשלח את המערך החדש לפונקצית סט
-        
+
         // 2.
         setTodos([...todos, newTodo]);
     };
@@ -54,7 +88,21 @@ function TodoList() {
             {/* <button onClick={addTodo()}>add todo</button> */}
 
             {/* addTodo בלחיצה תפעיל את הפונקציה */}
-            <button onClick={addTodo}>add todo</button>
+            {/* <button onClick={addTodo}>add todo</button> */}
+
+
+            <div className="form">
+                <h2>הוספת מוצר</h2>
+                <div>
+                    <label htmlFor="title">כותרת: </label>
+                    <input type="text" name="title" id="title" value={newTodo.title} onChange={changeInput} />
+                </div>
+                <div>
+                    <label htmlFor="time">זמן: </label>
+                    <input type="datetime-local" name="time" id="time" value={newTodo.time} onChange={changeInput} />
+                </div>
+                <button onClick={addNewTodo}>הוסף</button>
+            </div>
 
             {/* מערך של תגיות שנוצר ממערך האוביקטים */}
             {todos.map(item => <TodoItem key={item.id} todo={item} color='red' />)}
