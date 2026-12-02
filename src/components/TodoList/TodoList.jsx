@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import TodoItem from '../TodoItem/TodoItem';
+import TodoForm from '../TodoForm/TodoForm';
 
 // פונקציה שמייצגת קומפוננטה - מתחילה באות גדולה
 // PascalCase מקובל ב
 function TodoList() {
+    // מותר להגדיר סטייט רק בתוך קומפוננטה
     // todos - פונקצית גט
     // setTodos - פונקציית סט שרק דרכה נעדכן וכך התצוגה תתעדכן אוטומטית
     const [todos, setTodos] = useState([
@@ -21,39 +23,17 @@ function TodoList() {
 
     // const arr = [<h2>1</h2>, 2, 3, 'hello']
 
-    const [newTodo, setNewTodo] = useState({
-        title: '',
-        time: new Date('2026-02-01 10:50')
-    });
+    // פונקצית הוספת משימה
+    // חייבת להיות בקומפוננטת רשימה
+    // כי רק כאן יש כל המשימות
+    const addNewTodo = (newT) => {
+        newT.id = crypto.randomUUID();
+        newT.time = new Date(newT.time);
+        newT.completed = false;
 
-    const changeInput = (ev) => {
-        const inp = ev.target;
-
-        // 1. העתקה
-        const copy = { ...newTodo };
-
-        // 2. עדכון העותק
-        // copy.title = ev.target.value;
-        // copy['title'] = ev.target.value;
-        copy[inp.name] = inp.value;
-
-        // 3. עדכון סטייט עם סט
-        setNewTodo(copy);
+        // הוספה לרשימת המשימות
+        setTodos([...todos, newT]);
     };
-
-    const addNewTodo = () => {
-        newTodo.id = crypto.randomUUID();
-        newTodo.time = new Date(newTodo.time);
-        newTodo.completed = false;
-
-        setTodos([...todos, newTodo]);
-
-        // איפוס האינפוטים
-        setNewTodo({
-            title: '',
-            time: new Date('2026-02-01 10:50')
-        });
-    }
 
     const addTodo = () => {
         const newTodo = {
@@ -90,19 +70,10 @@ function TodoList() {
             {/* addTodo בלחיצה תפעיל את הפונקציה */}
             {/* <button onClick={addTodo}>add todo</button> */}
 
-
-            <div className="form">
-                <h2>הוספת מוצר</h2>
-                <div>
-                    <label htmlFor="title">כותרת: </label>
-                    <input type="text" name="title" id="title" value={newTodo.title} onChange={changeInput} />
-                </div>
-                <div>
-                    <label htmlFor="time">זמן: </label>
-                    <input type="datetime-local" name="time" id="time" value={newTodo.time} onChange={changeInput} />
-                </div>
-                <button onClick={addNewTodo}>הוסף</button>
-            </div>
+            {/* שלחנו לקומפוננטת טופס את פונקציית ההוספה למערך */}
+            {/* בדיוק כמו ששולחים כל משתנה - מערך/אוביקט/מחרוזת/פונקציה */}
+            {/* onOK - מקובל לקרוא כמו שם של אירוע */}
+            <TodoForm onOK={addNewTodo} />
 
             {/* מערך של תגיות שנוצר ממערך האוביקטים */}
             {todos.map(item => <TodoItem key={item.id} todo={item} color='red' />)}
