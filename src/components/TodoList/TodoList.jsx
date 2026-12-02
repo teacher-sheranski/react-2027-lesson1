@@ -1,5 +1,4 @@
 import TodoItem from '../TodoItem/TodoItem';
-import './TodoList.css'
 
 // פונקציה שמייצגת קומפוננטה - מתחילה באות גדולה
 // PascalCase מקובל ב
@@ -21,7 +20,7 @@ function TodoList() {
 
     // html in js - JSX מחזירה
     return (
-        <>
+        <div className='todo-list'>
             <h1>רשימת משימות</h1>
             {/* {todos[0].title} */}
             {/* {arr} */}
@@ -31,7 +30,7 @@ function TodoList() {
 
             <h2>המשימה הכי דחופה</h2>
             <TodoItem todo={todos[0]} />
-        </>
+        </div>
     )
 }
 

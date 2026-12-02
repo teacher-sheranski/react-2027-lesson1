@@ -1,3 +1,5 @@
+import './TodoItem.css'
+
 export default function TodoItem({ todo }) {
     return (
         <div key={todo.id} className='todo-item' style={{ border: `4px solid ${todo.completed ? 'green' : 'red'}` }}>

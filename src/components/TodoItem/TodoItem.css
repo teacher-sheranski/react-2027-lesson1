@@ -1,0 +1,8 @@
+.todo-item {
+  margin: 8px;
+  background-color: pink;
+
+  h2 {
+    color: rebeccapurple;
+  }
+}
