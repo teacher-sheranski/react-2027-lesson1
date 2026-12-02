@@ -1,6 +1,8 @@
 import TodoItem from '../TodoItem/TodoItem';
 import './TodoList.css'
 
+// פונקציה שמייצגת קומפוננטה - מתחילה באות גדולה
+// PascalCase מקובל ב
 function TodoList() {
     const todos = [
         { id: 1, title: 'ללכת לישון', time: new Date(2026, 11, 2, 11), completed: false },
