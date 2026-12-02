@@ -57,6 +57,11 @@ function TodoList() {
         setTodos([...todos, newTodo]);
     };
 
+    const removeTodo = (id) => {
+        // מחזיר עותק ללא המשימה שרוצים למחוק - filter
+        setTodos(todos.filter(t => t.id !== id));
+    };
+
     // html in js - JSX מחזירה
     return (
         <div className='todo-list'>
@@ -76,7 +81,7 @@ function TodoList() {
             <TodoForm onOK={addNewTodo} />
 
             {/* מערך של תגיות שנוצר ממערך האוביקטים */}
-            {todos.map(item => <TodoItem key={item.id} todo={item} color='red' />)}
+            {todos.map(item => <TodoItem key={item.id} todo={item} color='red' onRemove={removeTodo} />)}
 
             <h2>המשימה הכי דחופה</h2>
             <TodoItem todo={todos[0]} />
